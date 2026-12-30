@@ -1,0 +1,83 @@
+/* Native controls keep their sizing, focus order and semantic states.
+   libadwaita and A5OS apps supply their own accent variables. */
+window {
+    --horizon-fill: var(--accent-bg-color, #a23e0c);
+    --horizon-ink: var(--accent-fg-color, white);
+    --horizon-line: alpha(currentColor, .15);
+}
+@media (prefers-color-scheme: dark) {
+    window {
+        --horizon-fill: var(--accent-bg-color, #ff9566);
+        --horizon-ink: var(--accent-fg-color, #17171f);
+    }
+}
+button.text-button:not(.flat):not(.circular):not(.pill),
+entry, spinbutton, dropdown > button, textview.card {
+    border-radius: 9px;
+}
+button.text-button:not(.flat):not(.suggested-action):not(.destructive-action):not(:checked):not(:disabled) {
+    background: alpha(currentColor, .075);
+    border-color: transparent;
+    box-shadow: none;
+    text-shadow: none;
+}
+button.text-button:not(.flat):not(.suggested-action):not(.destructive-action):not(:checked):hover {
+    background: alpha(currentColor, .13);
+}
+button.text-button:not(.flat):not(.suggested-action):not(.destructive-action):not(:checked):active {
+    background: alpha(currentColor, .19);
+}
+button.suggested-action:not(:disabled), switch:checked:not(:disabled),
+check:checked:not(:disabled), radio:checked:not(:disabled),
+check:indeterminate:not(:disabled), progressbar trough progress, scale trough highlight {
+    background: var(--horizon-fill);
+    color: var(--horizon-ink);
+    box-shadow: none;
+    text-shadow: none;
+    border-color: transparent;
+}
+button.suggested-action:hover:not(:disabled) { filter: brightness(1.08); }
+button.suggested-action:active:not(:disabled) { filter: brightness(.92); }
+entry:not(.error):not(.warning):not(:disabled), spinbutton:not(:disabled) {
+    background: alpha(currentColor, .045);
+    box-shadow: inset 0 0 0 1px var(--horizon-line);
+    border-color: transparent;
+}
+/* A number in a settings row belongs to the row, which also shows the focus. */
+row.spin spinbutton:not(:disabled), row.spin spinbutton:focus-within {
+    background: none;
+    box-shadow: none;
+    outline: none;
+}
+entry:not(.error):not(.warning):focus-within, spinbutton:focus-within {
+    outline: 2px solid var(--horizon-fill);
+    outline-offset: -2px;
+}
+entry > text > selection:focus-within, entry > text > selection, textview > text > selection:focus-within, label selection {
+    background-color: alpha(var(--horizon-fill), .27);
+    color: inherit;
+}
+check { border-radius: 5px; }
+switch, switch slider, radio, scale trough slider, scale trough, scale trough highlight,
+progressbar trough, progressbar trough progress, scrollbar slider { border-radius: 99px; }
+switch:not(:checked):not(:disabled) {
+    background: alpha(currentColor, .25);
+    border-color: transparent;
+    box-shadow: none;
+}
+switch slider, scale trough slider {
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,.24), 0 0 0 1px rgba(0,0,0,.08);
+    border-color: transparent;
+}
+switch:checked slider { border-color: transparent; background: var(--horizon-ink); }
+progressbar trough, scale trough {
+    background: alpha(currentColor, .13);
+    box-shadow: none;
+    border-color: transparent;
+}
+scrollbar slider { background-color: alpha(currentColor, .31); }
+scrollbar slider:hover { background-color: alpha(currentColor, .5); }
+scrollbar slider:active { background-color: var(--horizon-fill); }
+notebook > header tab:checked { box-shadow: inset 0 -3px var(--horizon-fill); }
+tooltip { border-radius: 9px; background: #24242e; color: #f7f7fa; }

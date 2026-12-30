@@ -1,0 +1,151 @@
+/* GTK 4 and libadwaita draw their own shadows. Let the compositor own
+   snapped edges and leave undecorated surfaces and overlays alone. */
+window.csd {
+    --horizon-shadow: 0 10px 24px -6px rgba(0,0,0,.19), 0 2px 6px rgba(0,0,0,.10), 0 0 0 1px rgba(0,0,0,.08);
+}
+window.csd:backdrop {
+    --horizon-shadow: 0 4px 12px -4px rgba(0,0,0,.10), 0 1px 3px rgba(0,0,0,.06), 0 0 0 1px rgba(0,0,0,.07);
+}
+window.csd:not(.solid-csd):not(.maximized):not(.fullscreen):not(.tiled):not(.tiled-left):not(.tiled-right):not(.tiled-top):not(.tiled-bottom):not(.dock):not(.lumen) {
+    box-shadow: var(--horizon-shadow);
+}
+headerbar .title, headerbar .heading, windowtitle .title {
+    font-weight: 600;
+    letter-spacing: -.12px;
+}
+headerbar .subtitle, windowtitle .subtitle, row .subtitle {
+    font-size: .9em;
+}
+preferencesgroup > box > box.header .title, .heading {
+    font-weight: 600;
+}
+/* Scale only the title-bar symbols. The native buttons keep their hit areas. */
+windowcontrols { border-spacing: 2px; }
+windowcontrols > button > image {
+    -gtk-icon-size: 12px;
+    min-width: 22px;
+    min-height: 22px;
+    padding: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: alpha(currentColor, .79);
+}
+windowcontrols > button:hover > image,
+windowcontrols > button:active > image { background: var(--horizon-control-bg); }
+windowcontrols > button:hover > image { --horizon-control-bg: alpha(currentColor, .14); }
+windowcontrols > button:active > image { --horizon-control-bg: alpha(currentColor, .22); }
+windowcontrols > button.close:hover > image { --horizon-control-bg: #cf4841; color: white; }
+windowcontrols > button.close:active > image { --horizon-control-bg: #b63832; color: white; }
+popover.menu > contents, popover.a5os-popover > contents {
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow: 0 5px 14px -3px rgba(0,0,0,.18), 0 0 0 1px rgba(0,0,0,.10);
+}
+popover.menu modelbutton, popover.menu button.flat, popover.a5os-actions button.flat {
+    min-height: 34px;
+    border-radius: 8px;
+    padding: 0 12px;
+}
+popover.menu modelbutton:hover, popover.menu modelbutton:selected,
+popover.menu button.flat:hover, popover.a5os-actions button.flat:hover {
+    background-color: alpha(var(--accent-bg-color, #ff9566), .14);
+    color: inherit;
+}
+popover.menu modelbutton:active, popover.menu button.flat:active, popover.a5os-actions button.flat:active {
+    background-color: alpha(var(--accent-bg-color, #ff9566), .23);
+}
+popover.menu accelerator {
+    font-weight: 500;
+    font-size: .9em;
+    font-feature-settings: "tnum";
+    color: alpha(currentColor, .74);
+}
+popover.menu accelerator:dir(ltr) { margin-left: 24px; }
+popover.menu accelerator:dir(rtl) { margin-right: 24px; }
+popover.menu separator.horizontal { margin: 5px 8px; }
+
+dialog-host > dialog.alert sheet, window.dialog-window.alert.csd, window.dialog.message.csd {
+    border-radius: 16px;
+}
+dialog.alert .message-area, window.messagedialog .message-area {
+    padding-top: 24px;
+    padding-bottom: 6px;
+}
+dialog.alert .message-area.has-heading.has-body { border-spacing: 8px; }
+dialog.alert .heading-bin label, window.messagedialog .heading-bin label,
+window.dialog.message label.title {
+    font-size: 1.32em;
+    font-weight: 700;
+    letter-spacing: -.25px;
+}
+dialog.alert .body, window.messagedialog .body, window.dialog.message .message-area label {
+    line-height: 1.4;
+}
+dialog.alert .response-area, window.messagedialog .response-area,
+window.dialog.message .dialog-action-area {
+    padding: 14px 20px 20px;
+    border-spacing: 8px;
+}
+dialog.alert .response-area > button, window.messagedialog .response-area > button,
+window.dialog.message .dialog-action-area > button {
+    min-height: 24px;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+dialog.alert.short .response-area { padding: 8px 14px 14px; }
+dialog.alert.short .response-area > button { padding: 5px 10px; }
+window.filechooser headerbar { min-height: 44px; }
+window.filechooser headerbar button, filechooser entry { border-radius: 8px; }
+filechooser placessidebar.sidebar {
+    background: var(--sidebar-bg-color, alpha(currentColor, .045));
+    color: var(--sidebar-fg-color, inherit);
+}
+filechooser placessidebar.sidebar list.navigation-sidebar > row {
+    min-width: 12.5em;
+    min-height: 34px;
+    border-radius: 8px;
+}
+filechooser placessidebar.sidebar list.navigation-sidebar > row:selected {
+    background: alpha(var(--accent-bg-color, #ed5b00), .12);
+    color: inherit;
+    font-weight: 600;
+}
+filechooser placessidebar.sidebar list.navigation-sidebar > row:selected image { color: var(--accent-color, currentColor); }
+filechooser pathbar .linked button {
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    box-shadow: none;
+    min-height: 30px;
+    padding: 1px 8px;
+}
+filechooser pathbar .linked button:checked { font-weight: 600; }
+filechooser pathbar .linked button:hover { background: alpha(currentColor, .06); }
+filechooser columnview.view { padding: 8px; }
+filechooser columnview.view > header button {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    color: alpha(currentColor, .72);
+    font-size: .9em;
+    font-weight: 600;
+}
+filechooser columnview.view > header button:hover { background: alpha(currentColor, .06); }
+filechooser columnview.view > listview > row { min-height: 36px; }
+filechooser columnview.view > listview > row:focus-visible {
+    outline-color: var(--accent-color, #ed5b00);
+}
+filechooser columnview.view > listview > row:selected {
+    background: alpha(var(--accent-bg-color, #ed5b00), .16);
+    color: inherit;
+    border-radius: 8px;
+}
+window.filechooser headerbar button.suggested-action {
+    background: var(--a5os-tint, #ff9566);
+    color: #241a16;
+    border-color: transparent;
+    text-shadow: none;
+}
+window.filechooser headerbar button.suggested-action:hover { filter: brightness(1.08); }
+window.filechooser headerbar button.suggested-action:active { filter: brightness(.92); }

@@ -1,0 +1,7 @@
+/* Loaded only when the desktop allows motion. */
+window.a5os button.a5os-primary,
+window.a5os button.a5os-icon-button,
+window.a5os menubutton.a5os-icon-button > button,
+window.a5os popover.menu modelbutton {
+    transition: background-color 120ms ease-out, box-shadow 120ms ease-out;
+}

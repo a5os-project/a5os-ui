@@ -1,0 +1,120 @@
+/* Shared geometry also applies in high contrast. Keep text in relative units. */
+window.a5os {
+    --a5os-space-xs: 4px;
+    --a5os-space-sm: 8px;
+    --a5os-space-md: 12px;
+    --a5os-space-lg: 16px;
+    --a5os-space-xl: 24px;
+    --a5os-radius-control: 8px;
+    --a5os-radius-card: 12px;
+    --a5os-radius-large: 16px;
+    --a5os-focus: var(--window-fg-color);
+    --a5os-sunset: currentColor;
+    --a5os-tint: var(--accent-bg-color);
+    --a5os-secondary: currentColor;
+    --a5os-surface: var(--card-bg-color);
+    --a5os-outline: var(--border-color);
+}
+window.a5os headerbar {
+    min-height: 42px;
+    padding-top: 1px;
+    padding-bottom: 1px;
+}
+window.a5os headerbar windowcontrols button {
+    min-width: 30px;
+    min-height: 32px;
+    padding: 0;
+}
+window.a5os .boxed-list {
+    border-radius: var(--a5os-radius-card);
+}
+window.a5os .a5os-header .title,
+window.a5os .a5os-section {
+    font-weight: 600;
+}
+window.a5os .a5os-section {
+    font-size: 1.1em;
+    line-height: 1.3;
+}
+window.a5os .a5os-heading {
+    font-size: 1.55em;
+    font-weight: 700;
+    letter-spacing: -.3px;
+    line-height: 1.2;
+}
+window.a5os .a5os-muted {
+    color: var(--a5os-secondary);
+    line-height: 1.45;
+}
+window.a5os .a5os-caption,
+window.a5os .a5os-status {
+    font-size: .9em;
+    line-height: 1.35;
+}
+window.a5os button.a5os-icon-button,
+window.a5os menubutton.a5os-icon-button > button {
+    min-width: 24px;
+    min-height: 24px;
+    padding: 5px;
+    border-radius: var(--a5os-radius-control);
+}
+window.a5os button.a5os-primary {
+    min-height: 26px;
+    padding: var(--a5os-space-xs) var(--a5os-space-lg);
+    border-radius: var(--a5os-radius-control);
+    font-weight: 600;
+}
+window.a5os button.a5os-primary.image-button {
+    min-width: 32px;
+    padding: var(--a5os-space-xs);
+}
+window.a5os popover.menu > contents,
+window.a5os popover.a5os-popover > contents {
+    border-radius: var(--a5os-radius-card);
+    padding: 6px;
+}
+window.a5os popover.menu modelbutton {
+    min-height: 34px;
+    border-radius: var(--a5os-radius-control);
+    padding: 0 var(--a5os-space-md);
+}
+window.a5os .a5os-empty {
+    padding: var(--a5os-space-xl);
+}
+window.a5os .a5os-empty > image {
+    margin-bottom: var(--a5os-space-md);
+    padding: 20px;
+    border-radius: var(--a5os-radius-large);
+}
+window.a5os .a5os-empty > button {
+    margin-top: var(--a5os-space-md);
+}
+window.a5os .a5os-toolbar {
+    padding: 6px var(--a5os-space-md);
+}
+window.a5os .a5os-status {
+    padding: var(--a5os-space-sm) var(--a5os-space-lg);
+    color: var(--a5os-secondary);
+}
+window.a5os .a5os-page {
+    padding: var(--a5os-space-xl);
+}
+window.a5os .a5os-card {
+    padding: var(--a5os-space-lg);
+    border-radius: var(--a5os-radius-card);
+    background-color: var(--a5os-surface);
+    color: var(--card-fg-color);
+    box-shadow: inset 0 0 0 1px var(--a5os-outline);
+}
+
+.a5os .a5os-sidebar {
+  background: var(--sidebar-bg-color);
+}
+.a5os .a5os-sidebar .navigation-sidebar > row:selected {
+  font-weight: 600;
+  background: alpha(var(--accent-bg-color), .12);
+  color: var(--window-fg-color);
+}
+.a5os .a5os-sidebar .navigation-sidebar > row:selected image {
+  color: var(--accent-color);
+}

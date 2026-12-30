@@ -1,0 +1,10 @@
+window.a5os {
+    --window-bg-color: #17171f;
+    --window-fg-color: #f7f7fa;
+    --view-bg-color: #17171f;
+    --sidebar-bg-color: #1e1e27;
+    --a5os-sunset: var(--a5os-tint);
+    --a5os-secondary: #bdbdc8;
+    --a5os-surface: #24242e;
+    --a5os-outline: #373741;
+}

@@ -1,0 +1,8 @@
+[package]
+name = "a5os-accent"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[dependencies]
+gtk = { package = "gtk4", version = "0.11" }

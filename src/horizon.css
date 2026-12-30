@@ -1,0 +1,54 @@
+/* Sunset is the fallback until the desktop accent provider is loaded. */
+window.a5os {
+    --a5os-teal: #308c88;
+    --a5os-blue: #6680be;
+    --a5os-tint: #ff9566;
+    --a5os-sunset: #a23e0c;
+    --a5os-focus: var(--a5os-sunset);
+    --a5os-secondary: #595963;
+    --a5os-surface: #ffffff;
+    --a5os-outline: #dfdfe5;
+    --window-bg-color: #f7f7fa;
+    --window-fg-color: #24242e;
+    --view-bg-color: #ffffff;
+    --view-fg-color: var(--window-fg-color);
+    --sidebar-bg-color: #efeff3;
+    --sidebar-fg-color: var(--window-fg-color);
+    --headerbar-bg-color: var(--window-bg-color);
+    --headerbar-fg-color: var(--window-fg-color);
+    --card-bg-color: var(--a5os-surface);
+    --card-fg-color: var(--window-fg-color);
+    --popover-bg-color: var(--a5os-surface);
+    --popover-fg-color: var(--window-fg-color);
+    --dialog-bg-color: var(--a5os-surface);
+    --dialog-fg-color: var(--window-fg-color);
+}
+window.a5os headerbar {
+    box-shadow: none;
+    border-bottom: none;
+}
+window.a5os .a5os-card,
+window.a5os .boxed-list {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+}
+window.a5os .a5os-empty > image {
+    color: var(--a5os-sunset);
+    background-color: alpha(var(--a5os-tint), .13);
+}
+window.a5os button.a5os-primary {
+    --accent-bg-color: var(--a5os-tint);
+    --accent-fg-color: #241a16;
+}
+window.a5os button:not(.suggested-action):not(.destructive-action):focus-visible,
+window.a5os button.a5os-primary:focus-visible,
+window.a5os popover.menu modelbutton:focus-visible {
+    outline: 2px solid var(--a5os-focus);
+    outline-offset: -2px;
+}
+window.a5os button.a5os-primary:focus-visible {
+    outline-offset: 2px;
+}
+dialog.alert .response-area button.suggested-action {
+    --accent-bg-color: var(--a5os-tint, #ff9566);
+    --accent-fg-color: #241a16;
+}

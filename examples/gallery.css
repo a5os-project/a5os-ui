@@ -1,0 +1,47 @@
+.gallery-landscape {
+    background-size: cover;
+    background-position: 70% center;
+    border-radius: var(--a5os-radius-card);
+}
+.gallery-landscape > label {
+    margin: var(--a5os-space-xl) var(--a5os-space-xl) 0;
+}
+.gallery-landscape > menubutton {
+    margin: 0 var(--a5os-space-xl) var(--a5os-space-xl);
+}
+.gallery-landscape.illustrated {
+    background-color: #211f53;
+    background-image: linear-gradient(to right, rgba(33,31,83,.92),
+        rgba(33,31,83,.76) 130px, transparent 250px),
+        url("data:image/svg+xml;base64,HORIZON_SVG");
+    color: white;
+}
+.gallery-landscape .a5os-heading {
+    font-size: 2.2em;
+}
+.gallery-landscape.illustrated button {
+    background-color: rgba(26, 22, 68, .68);
+    color: white;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.4);
+}
+.gallery-landscape.illustrated button:hover {
+    background-color: #433c78;
+}
+.gallery-landscape.illustrated button:focus-visible {
+    outline-color: white;
+}
+.gallery-swatch {
+    min-height: 22px;
+    min-width: 22px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px var(--a5os-outline);
+}
+.gallery-swatch.ink { background-color: var(--window-fg-color); }
+.gallery-swatch.secondary { background-color: var(--a5os-secondary); }
+.gallery-swatch.surface { background-color: var(--a5os-surface); }
+.gallery-swatch.focus { background-color: var(--a5os-focus); }
+.gallery-swatch.tint { background-color: var(--a5os-tint); }
+.gallery-swatch.sunset { background-color: var(--a5os-sunset); }
+.gallery-palette {
+    margin: var(--a5os-space-sm);
+}
