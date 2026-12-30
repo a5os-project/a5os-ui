@@ -1,4 +1,14 @@
-# Horizon for GTK
+<h1 align="center">
+  <img src="https://raw.githubusercontent.com/a5os-project/.github/main/profile/assets/banners/a5os-ui.webp" width="100%" alt="Horizon for GTK">
+</h1>
+
+<p align="center">
+  <a href="#use-in-an-app">Use in an app</a> ·
+  <a href="#palette-and-geometry">Palette and geometry</a> ·
+  <a href="#menus-and-dialogs">Menus and dialogs</a> ·
+  <a href="#app-icons">App icons</a> ·
+  <a href="#verification">Verification</a>
+</p>
 
 The GTK-only [a5os-accent](accent/) crate supplies the color palette and folder icon switching to Files, Lumen and a5snap.
 
@@ -114,7 +124,7 @@ paths with GSK so GTK 4 can recolor them. After building, run
 The [folder family](https://github.com/a5os-project/harbor/blob/main/docs/grid.png) and the [Files launcher](examples/icons/org.a5os.Files.svg)
 share a dark tab, a cream paper edge and a pastel pocket. Sunset orange uses
 the original terracotta and apricot artwork. The other nine colors use the
-[Settings palette](src/palette.rs). Run `/usr/bin/python3 -I artwork/boot.py`
+[Settings palette](accent/src/palette.rs). Run `/usr/bin/python3 -I artwork/boot.py`
 from the project root after changing it. The icon builder generates a folder
 set for each color. [GTK clients](accent/src/folder_icons.rs) switch
 the search path when the accent changes, preserving personal icon overrides.
@@ -158,3 +168,7 @@ Inspect `dist/gallery/` for the 24, 32, 44 and 64 px icons, focus rings,
 dialog, light and dark high contrast, and both ends of the 360 × 480 view.
 Repeat the [application checks](https://github.com/a5os-project/a5os/blob/main/docs/development.md#desktop-application-checks)
 when shared behavior changes. Verify Wayland and screen readers separately.
+
+---
+
+Part of [A5OS](https://github.com/a5os-project/a5os), a keyboard-first GNOME desktop on Debian 14. [Report a bug](https://github.com/a5os-project/a5os/issues/new/choose) or read [how to contribute](https://github.com/a5os-project/.github/blob/main/CONTRIBUTING.md).
